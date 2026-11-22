@@ -99,3 +99,21 @@ export function getTypeEffectiveness(
     1,
   );
 }
+/** All 18 types, taken from the keys of the chart above. */
+export const ALL_TYPES = Object.keys(SUPER_EFFECTIVE_MAP) as PokemonTypeName[];
+
+export interface Weakness {
+  type: PokemonTypeName;
+  multiplier: number;
+}
+
+/** Every type that hits the defender harder than normal, strongest first. */
+export function getWeaknesses(defenderTypes: PokemonTypeName[]): Weakness[] {
+  return ALL_TYPES.map((type) => ({
+    //checks every type against the boss and writes down the multiplier
+    type,
+    multiplier: getTypeEffectiveness(type, defenderTypes),
+  }))
+    .filter((w) => w.multiplier > 1) //keeps only the types that do extra damage
+    .sort((a, b) => b.multiplier - a.multiplier); //puts the biggest multiplier first, so 2.56× double weaknesses come before 1.6× single ones
+}

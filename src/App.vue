@@ -1,19 +1,10 @@
 <script setup lang="ts">
-import { onMounted, ref } from "vue";
-import { useRaidBosses } from "./composables/useRaidBosses";
-import TierFilter from "./components/boss/TierFilter.vue";
-import BossGrid from "./components/boss/BossGrid.vue";
-
-const { fetchBosses, getByTier } = useRaidBosses();
-const selectedTier = ref("All");
-
-onMounted(fetchBosses);
+import WeaknessList from "./components/counter/WeaknessList.vue";
 </script>
 
 <template>
-  <TierFilter v-model="selectedTier" />
-  <BossGrid
-    :bosses="getByTier(selectedTier)"
-    @select="(b) => console.log('tapped', b.name)"
-  />
+  <WeaknessList :types="['Psychic']" />
+  <WeaknessList :types="['Fire', 'Flying']" />
+  <WeaknessList :types="['Ground', 'Ghost']" />
+  <WeaknessList :types="[]" />
 </template>
